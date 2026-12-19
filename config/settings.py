@@ -123,10 +123,11 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 # Database
 
-DATABASES = database_settings(
-    os.environ.get("DATABASE_URL"),
-    BASE_DIR / "db.sqlite3",
-)
+database_url = os.environ.get("DATABASE_URL")
+if os.environ.get("VERCEL_ENV") == "production":
+    database_url = os.environ.get("POSTGRES_URL_NON_POOLING") or database_url
+
+DATABASES = database_settings(database_url, BASE_DIR / "db.sqlite3")
 
 
 # Authentication
