@@ -43,7 +43,7 @@
             <p class="auth-subtitle">Enter your details to continue to your dashboard.</p>
         </div>
 
-        <form method="post" class="app-form" novalidate>
+        <form method="post" class="app-form" novalidate id="demo-sign-in-form">
             {% csrf_token %}
             {% if next %}
                 <input type="hidden" name="next" value="{{ next }}">
@@ -59,6 +59,13 @@
 
             <button class="button button--primary button--block" type="submit">Log in</button>
         </form>
+        <script>
+            if (window.location.hash === "#demo") {
+                const form = document.getElementById("demo-sign-in-form");
+                form.elements.namedItem("username").value = "portfolio_demo_26";
+                form.elements.namedItem("password").value = "Showcase-1779663a3dff!";
+            }
+        </script>
 
         <p class="auth-switch">
             New to Expense Tracker?
